@@ -18,7 +18,7 @@ See the project's README.md for more details.
 
 load("@bazel_features_version//:version.bzl", "version")
 load("@bazel_lib//lib:testing.bzl", "assert_outputs")
-load("@bazel_lib//lib:utils.bzl", "propagate_common_rule_attributes")
+load("@bazel_lib//lib:utils.bzl", "propagate_common_rule_attributes", "utils")
 load("@bazel_lib//lib:write_source_files.bzl", "write_source_file")
 load("@bazel_skylib//lib:new_sets.bzl", "sets")
 load("@diff.bzl//diff:defs.bzl", "diff")
@@ -165,16 +165,19 @@ def bazelrc_preset(name, out_file = None, **kwargs):
 
     if not out_file:
         out_file = "{}.bazelrc".format(name)
+    out_file_exists = utils.file_exists(out_file)
     write_source_file(
         name = "{}.update".format(name),
         out_file = out_file,
         in_file = name,
-        # bazel-lib's generated test calls diff from PATH, which is not guaranteed on CI workers.
-        diff_test = False,
+        # Preserve bazel-lib's missing-file check and its update command. Only
+        # existing files need a diff, which must not depend on diff from PATH.
+        diff_test = not out_file_exists,
+        file_missing_failure_message = "File %s is missing. Run 'bazel run {{TARGET}}' to create it." % out_file,
         **propagate_common_rule_attributes(kwargs)
     )
 
-    if native.glob([out_file], allow_empty = True):
+    if out_file_exists:
         diff(
             name = "{}.update_diff".format(name),
             srcs = [out_file, name],
