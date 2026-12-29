@@ -27,14 +27,14 @@ repos:
     rev: 0.1.5
     hooks:
       - id: buildifier
-        args: [--version, "v8.5.1"]
+        args: [--version, "v10.2.0"]
       - id: buildifier-lint
-        args: [--version, "v8.5.1"]
+        args: [--version, "v10.2.0"]
   - repo: https://github.com/google/yamlfmt
     rev: v0.21.0
     hooks:
       - id: yamlfmt
   - repo: https://github.com/crate-ci/typos
-    rev: v1.49.0
+    rev: v1.53.0
     hooks:
       - id: typos
