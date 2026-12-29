@@ -220,7 +220,7 @@ FLAGS = {
     ),
     "incompatible_modify_execution_info_additive": struct(
         default = True,
-        if_bazel_version = ge("7.2.0"),
+        if_bazel_version = ge("7.2.0") and lt("10.0.0-pre.20260729.1"),
         description = "Accept multiple --modify_execution_info flags, rather than the last flag overwriting earlier ones.",
     ),
     "incompatible_strict_action_env": struct(
