@@ -1,11 +1,11 @@
 matrix:
   platform:
     - ubuntu2204
-  bazel: [6.*, 7.*, 8.*, 9.*]
+  bazel: [6.x, 7.x, 8.x, 9.*]
 tasks:
-  verify_targets:
-    name: Verify build targets
+  test:
+    name: Test
     platform: ${{ platform }}
     bazel: ${{ bazel }}
-    build_targets:
-      - '@bazelrc-preset.bzl//...'
+    test_targets:
+      - //...
